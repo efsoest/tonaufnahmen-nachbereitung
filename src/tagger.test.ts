@@ -75,7 +75,7 @@ describe('Tagger Unit & Integration Tests', () => {
   });
 
   describe('writeId3Tags', () => {
-    it('should write ID3 tags to MP3 file and read them back correctly', () => {
+    it('should write ID3 tags to MP3 file and read them back correctly with default artist', () => {
       const mp3File: Mp3File = {
         filename: 'test_sample.mp3',
         fullPath: sampleMp3Path,
@@ -98,10 +98,38 @@ describe('Tagger Unit & Integration Tests', () => {
       // Read tags back with NodeID3
       const readTags = NodeID3.read(sampleMp3Path);
       expect(readTags.title).toBe('TEST TITEL [Botschaft Test Prediger]');
-      expect(readTags.artist).toBe('Test Prediger');
+      expect(readTags.artist).toBe('Ev. Freikirche Soest-Süd');
       expect(readTags.album).toBe(eventName);
       expect(readTags.year).toBe('2026');
       expect(readTags.trackNumber).toBe('1');
+    });
+
+    it('should always use default artist even when preacher is empty', () => {
+      const mp3File: Mp3File = {
+        filename: 'test_sample.mp3',
+        fullPath: sampleMp3Path,
+      };
+
+      const metadata: ProcessingMetadata = {
+        title: 'GEMEINDELIED',
+        exportType: 'Lied',
+        customExportType: '',
+        preacherOrGroup: '',
+        trackNumber: 2,
+      };
+
+      const eventDate = new Date('2026-08-13');
+      const eventName = '2026_08_13 (Gottesdienst Test)';
+
+      const success = writeId3Tags(mp3File, metadata, eventDate, eventName);
+      expect(success).toBe(true);
+
+      const readTags = NodeID3.read(sampleMp3Path);
+      expect(readTags.title).toBe('GEMEINDELIED [Lied]');
+      expect(readTags.artist).toBe('Ev. Freikirche Soest-Süd');
+      expect(readTags.album).toBe(eventName);
+      expect(readTags.year).toBe('2026');
+      expect(readTags.trackNumber).toBe('2');
     });
   });
 });

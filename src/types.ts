@@ -6,7 +6,12 @@ export interface EventFolder {
 }
 
 export type ExportType =
-  'Botschaft' | 'Lied' | 'Moderation' | 'Begrüßung' | 'Abschluss' | 'Sonstiges';
+  | 'Botschaft'
+  | 'Lied'
+  | 'Moderation'
+  | 'Begrüßung'
+  | 'Abschluss'
+  | 'Sonstiges';
 
 export interface Mp3File {
   filename: string;

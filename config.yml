@@ -28,3 +28,9 @@ mixdownFolderName: "Tonaufnahme/MIXDOWN"
 # Wenn dieses Bild existiert (Pfad relativ zur .exe oder absolut), 
 # wird es in die MP3s eingebettet
 coverImagePath: "C:/Daten/CD Cover/wav_mp3_icon_efss.jpg"
+
+# 5. STANDARD-INTERPRET (ID3 Artist-Tag)
+# Dieser Name wird immer als Interpret (Artist) in die ID3-Tags der MP3s geschrieben.
+# Der im Assistenten abgefragte Name (Prediger/Gruppe) wird nur für den Titel und Dateinamen verwendet.
+defaultArtist: "Ev. Freikirche Soest-Süd"
+

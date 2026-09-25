@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import NodeID3 from 'node-id3';
-import { COVER_IMAGE_PATH, loadConfig } from './config.js';
+import { COVER_IMAGE_PATH, DEFAULT_ARTIST, loadConfig } from './config.js';
 import { Mp3File, ProcessingMetadata } from './types.js';
 import { padTrackNumber } from './utils.js';
 
@@ -23,8 +23,8 @@ export const writeId3Tags = (
     trackNumTag = metadata.trackNumber.toString();
   }
 
-  // Fallback if no preacher/artist was provided
-  const artist = metadata.preacherOrGroup || 'Unbekannt';
+  // ID3 Artist tag is always the configured default artist
+  const artist = loadConfig().defaultArtist || DEFAULT_ARTIST;
 
   const tags: NodeID3.Tags = {
     title: buildId3Title(metadata),

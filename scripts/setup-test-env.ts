@@ -52,6 +52,7 @@ baseDir: "./test-env/Veranstaltungen"
 driveDir: "./test-env/GoogleDrive"
 mixdownFolderName: "Tonaufnahme/MIXDOWN"
 coverImagePath: "./test-env/cover.jpg"
+defaultArtist: "Ev. Freikirche Soest-Süd"
 `;
 
 fs.writeFileSync(CONFIG_TEST_PATH, CONFIG_YAML_CONTENT, 'utf8');

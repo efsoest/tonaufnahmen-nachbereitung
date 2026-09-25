@@ -8,6 +8,7 @@ const DEFAULT_CONFIG = {
   driveDir: 'C:\\Users\\Benutzername\\Google Drive\\Tonaufnahmen',
   mixdownFolderName: 'Mixdown',
   coverImagePath: 'cover.jpg',
+  defaultArtist: 'Ev. Freikirche Soest-Süd',
 };
 
 interface AppConfig {
@@ -15,6 +16,7 @@ interface AppConfig {
   driveDir: string;
   mixdownFolderName: string;
   coverImagePath: string;
+  defaultArtist: string;
 }
 
 /**
@@ -57,6 +59,7 @@ function loadConfig(): AppConfig {
         parsedYaml.mixdownFolderName || DEFAULT_CONFIG.mixdownFolderName,
       coverImagePath:
         parsedYaml.coverImagePath || DEFAULT_CONFIG.coverImagePath,
+      defaultArtist: parsedYaml.defaultArtist || DEFAULT_CONFIG.defaultArtist,
     };
 
     // If the config contains relative paths (like "./Tonaufnahmen"),
@@ -94,3 +97,4 @@ export const BASE_DIR = finalConfig.baseDir;
 export const DRIVE_DIR = finalConfig.driveDir;
 export const COVER_IMAGE_PATH = finalConfig.coverImagePath;
 export const MIXDOWN_FOLDER_NAME = finalConfig.mixdownFolderName;
+export const DEFAULT_ARTIST = finalConfig.defaultArtist;

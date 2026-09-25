@@ -49,7 +49,7 @@ describe('End-to-End Processing Test', () => {
     );
     fs.writeFileSync(coverPath, dummyJpeg);
 
-    const configYaml = `baseDir: "./test-env/Veranstaltungen"\ndriveDir: "./test-env/GoogleDrive"\nmixdownFolderName: "Tonaufnahme/MIXDOWN"\ncoverImagePath: "./test-env/cover.jpg"\n`;
+    const configYaml = `baseDir: "./test-env/Veranstaltungen"\ndriveDir: "./test-env/GoogleDrive"\nmixdownFolderName: "Tonaufnahme/MIXDOWN"\ncoverImagePath: "./test-env/cover.jpg"\ndefaultArtist: "Ev. Freikirche Soest-Süd"\n`;
     fs.writeFileSync('config.test.yml', configYaml);
     process.env.CONFIG_PATH = 'config.test.yml';
 
@@ -123,7 +123,7 @@ describe('End-to-End Processing Test', () => {
     // Verify written ID3 tags from target file
     const tags = NodeID3.read(driveFilePath);
     expect(tags.title).toBe('Gott ist gut [Botschaft Pastor Johannes]');
-    expect(tags.artist).toBe('Pastor Johannes');
+    expect(tags.artist).toBe('Ev. Freikirche Soest-Süd');
     expect(tags.album).toBe('2026_08_13 (Gottesdienst Test)');
     expect(tags.year).toBe('2026');
     expect(tags.trackNumber).toBe('1');
