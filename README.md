@@ -6,6 +6,8 @@ Ein automatisiertes Skript zum Taggen und Verschieben von Tonaufnahmen (z.B. aus
 
 Das Skript fragt interaktiv die nötigen Metadaten ab, benennt die MP3-Datei entsprechend einheitlich um, fügt alle nötigen ID3-Tags inklusive Cover-Bild hinzu und kopiert die Datei schließlich in den korrekten Google Drive Unterordner.
 
+**Anleitung fürs Team (Notion, mit Bildern):** [Tonaufnahme Nachbereitung](https://www.notion.so/3176e9f1534a80938056ea8d10eacb9e)
+
 ---
 
 ## 2. Benutzung
